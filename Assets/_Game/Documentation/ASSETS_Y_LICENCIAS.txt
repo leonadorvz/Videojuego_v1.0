@@ -53,7 +53,23 @@ académico sin restricciones. Mapas incluidos: Albedo/Diffuse (2K), Normal GL
 
 1.11 Tela de uniforme táctico (FabricArmor_Normal / AO)
 - Recurso: Fabric Pattern 07 (fabric_pattern_07) · https://polyhaven.com/a/fabric_pattern_07
-- Uso: Normal Map y Ambient Occlusion en uniformes/chalecos tácticos enemigos.
+- Uso: Normal Map y Ambient Occlusion complementarios en uniformes.
+
+1.12 TEXTURAS PBR 1K DE ambientCG (DOMINIO PÚBLICO / CC0 1.0)
+Fuente: ambientCG (Autor: Lennart Demes / ambientCG · https://ambientcg.com)
+Licencia: CC0 1.0 Universal (Public Domain Dedication) · Fecha de acceso: 2026-12-05
+- Tejas de techos de casas (ACG_RoofTiles_Albedo / Normal / AO):
+  * Recurso: RoofingTiles007 (1K-JPG) · https://ambientcg.com/view?id=RoofingTiles007
+  * Uso: Material URP/Lit `Roof_Tile_Mat` en techos a dos aguas de casas.
+- Acero cepillado para armas (ACG_GunMetal_Albedo / Normal):
+  * Recurso: Metal032 (1K-JPG) · https://ambientcg.com/view?id=Metal032
+  * Uso: Material URP/Lit `Gun_Mat` en rifle FPS, cañones y piezas metálicas.
+- Blindaje metálico diamantado (ACG_TankArmor_Albedo / Normal / AO):
+  * Recurso: DiamondPlate008C (1K-JPG) · https://ambientcg.com/view?id=DiamondPlate008C
+  * Uso: Materiales URP/Lit `Vehicle_Mat`, `Enemy_Heavy_Mat` y `Enemy_Boss_Mat` (tanques y enemigos pesados/jefe).
+- Tela tejida de uniforme y sacos de arena (ACG_UniformFabric_Albedo / Normal / AO):
+  * Recurso: Fabric030 (1K-JPG) · https://ambientcg.com/view?id=Fabric030
+  * Uso: Materiales URP/Lit `Enemy_Soldier_Mat`, `Enemy_Scout_Mat`, `Enemy_Sniper_Mat` y `Sandbag_Mat`.
 
 2. MODELOS 3D FBX FOTORREALISTAS (DOMINIO PÚBLICO / CC0 1.0)
 -------------------------------------------------------------------------------
