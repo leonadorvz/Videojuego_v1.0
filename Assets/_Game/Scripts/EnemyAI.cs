@@ -99,7 +99,8 @@ public class EnemyAI : MonoBehaviour
                 registeredDeath = true;
                 if (agent.isOnNavMesh) agent.isStopped = true;
                 SetTint(new Color(0.25f, 0.25f, 0.25f, 1f));
-                transform.Rotate(80f, 0f, 0f);
+                if (GetComponent<EnemyAnimator>() == null)
+                    transform.Rotate(80f, 0f, 0f);
                 GameManager.Instance?.EnemyDefeated();
                 Destroy(gameObject, 1.2f);
             }
