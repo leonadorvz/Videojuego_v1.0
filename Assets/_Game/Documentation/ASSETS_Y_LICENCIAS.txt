@@ -93,10 +93,24 @@ Fuente: Poly Haven (https://polyhaven.com/license · CC0 1.0 Universal)
   (ACES Tonemapping, Bloom, Vignette): Desarrollo propio del proyecto.
 - Audio sintetizado en tiempo real (`AudioManager.cs`): Código propio del proyecto.
 
-3. PAQUETES OPCIONALES DE UNITY ASSET STORE (DESCARGA MANUAL)
+4. PAQUETES DE UNITY ASSET STORE INTEGRADOS (STANDARD UNITY ASSET STORE EULA)
 -------------------------------------------------------------------------------
+Todos los paquetes siguientes fueron descargados desde Unity Asset Store con
+licencia gratuita (Standard Unity Asset Store EULA) y sus materiales fueron
+convertidos a `Universal Render Pipeline/Lit` para compatibilidad total con URP:
 - Military FREE - Low Poly 3D Models Pack (ithappy)
-  https://assetstore.unity.com/packages/3d/environments/military-free-low-poly-3d-models-pack-260358 (EULA estándar)
-- Low Poly War Starter Pack
-  https://assetstore.unity.com/packages/3d/characters/low-poly-war-starter-pack-407930 (EULA estándar)
+  URL: https://assetstore.unity.com/packages/3d/environments/military-free-low-poly-3d-models-pack-260358
+  Uso: Torres, estación de radio, carpas, tanque, Hummer, helicóptero, barricadas, erizos antitanque, mortero y generador.
+- Military Base Pack (Tiny Teacup Studio)
+  Uso: Hangares, garajes, torres de vigilancia y contenedores marítimos militares.
+- Low Poly Insurgent & Fat Zombie (ArtStore3D)
+  Uso: Modelo 3D de Soldado Insurgente (`Enemy_Soldier`), Jefe Final (`Enemy_Boss`) y rifle `Ak47`.
+- Survivalist (Unity Asset Store)
+  Uso: Modelos 3D de Explorador (`Enemy_Scout`) y Francotirador (`Enemy_Sniper`).
+- Zombie Male FREE (New Punch / ZombieMale_AAB)
+  Uso: Modelo 3D de Enemigo Pesado (`Enemy_Heavy`).
+- Low Poly AR Weapon Pack 1
+  Uso: Rifles de asalto FPS (`AR_A_1`, `AR_B`, `AR_E`) equipados al jugador.
+- BTR Armored Vehicle (Volklight)
+  Uso: Blindado BTR militar en niveles avanzados (convertido a URP/Lit).
 ===============================================================================

@@ -72,3 +72,10 @@ crashlytics-build.properties
 # Temporary auto-generated Android Assets
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
+
+# Unused Asset Store pack exceeding GitHub 100MB single-file limit
+/[Aa]ssets/OlegWER/
+/[Aa]ssets/OlegWER.meta
+/[Aa]ssets/RSG_DogsPack/
+/[Aa]ssets/RSG_DogsPack.meta
+
