@@ -7,7 +7,7 @@ public class FPSPlayer : MonoBehaviour
     [Header("Movimiento")]
     [SerializeField] float walkSpeed = 4.5f;
     [SerializeField] float runSpeed = 7.0f;
-    [SerializeField] float jumpHeight = 1.2f;
+    [SerializeField] float jumpHeight = 1.25f;
     [SerializeField] float gravity = -18f;
 
     [Header("Cámara")]
@@ -21,6 +21,7 @@ public class FPSPlayer : MonoBehaviour
     float stepTimer;
 
     public bool InputEnabled { get; set; } = true;
+    public float SensitivityMultiplier { get; set; } = 1f;
 
     void Awake()
     {
@@ -41,7 +42,7 @@ public class FPSPlayer : MonoBehaviour
         if (Cursor.lockState != CursorLockMode.Locked && Mouse.current.leftButton.wasPressedThisFrame)
             LockCursor();
 
-        Vector2 look = Mouse.current.delta.ReadValue() * mouseSensitivity;
+        Vector2 look = Mouse.current.delta.ReadValue() * (mouseSensitivity * SensitivityMultiplier);
         transform.Rotate(Vector3.up * look.x);
         pitch = Mathf.Clamp(pitch - look.y, -maxPitch, maxPitch);
         cameraPivot.localRotation = Quaternion.Euler(pitch, 0f, 0f);

@@ -19,6 +19,12 @@ public class ShooterHUD : MonoBehaviour
     [SerializeField] Image damageOverlay;
     [SerializeField] TMP_Text crosshairText;
 
+    [Header("Miras ADS, Arma y Headshot")]
+    [SerializeField] TMP_Text weaponText;
+    [SerializeField] TMP_Text headshotText;
+    [SerializeField] GameObject adsDotOverlay;
+    [SerializeField] GameObject sniperScopeOverlay;
+
     float damageAlpha;
 
     void Start()
@@ -43,20 +49,37 @@ public class ShooterHUD : MonoBehaviour
         if (playerHealth != null && healthText != null)
             healthText.text = $"VIDA: {playerHealth.Current}/{playerHealth.Maximum}";
 
-        if (gun != null && ammoText != null)
-            ammoText.text = gun.IsReloading ? "RECARGANDO..." : $"MUNICIÓN: {gun.CurrentAmmo}/{gun.ReserveAmmo}";
+        if (gun != null)
+        {
+            if (ammoText != null)
+                ammoText.text = gun.IsReloading ? "RECARGANDO..." : $"MUNICIÓN: {gun.CurrentAmmo}/{gun.ReserveAmmo}";
+
+            if (weaponText != null)
+                weaponText.text = $"{gun.CurrentWeaponName}  [1-4: Cambiar | Clic Der.: Mira]";
+
+            bool isHeadshot = (Time.time - gun.LastHeadshotTime) < 1.1f;
+            if (headshotText != null)
+                headshotText.gameObject.SetActive(isHeadshot);
+
+            bool sniperScope = gun.IsSniperScope;
+            bool adsDot = gun.IsAiming && !sniperScope;
+
+            if (sniperScopeOverlay != null) sniperScopeOverlay.SetActive(sniperScope);
+            if (adsDotOverlay != null) adsDotOverlay.SetActive(adsDot);
+
+            if (crosshairText != null)
+            {
+                bool recentHit = (Time.time - gun.LastHitTime) < 0.14f;
+                crosshairText.gameObject.SetActive(!sniperScope && !adsDot);
+                crosshairText.text = recentHit ? "×" : "+";
+                crosshairText.color = isHeadshot ? new Color(1f, 0.85f, 0.15f, 1f) : (recentHit ? new Color(1f, 0.25f, 0.25f, 1f) : Color.white);
+            }
+        }
 
         if (damageOverlay != null)
         {
             damageAlpha = Mathf.MoveTowards(damageAlpha, 0f, Time.deltaTime * 1.4f);
             damageOverlay.color = new Color(0.85f, 0.05f, 0.05f, damageAlpha);
-        }
-
-        if (crosshairText != null && gun != null)
-        {
-            bool recentHit = (Time.time - gun.LastHitTime) < 0.14f;
-            crosshairText.text = recentHit ? "×" : "+";
-            crosshairText.color = recentHit ? new Color(1f, 0.25f, 0.25f, 1f) : Color.white;
         }
 
         if (GameManager.Instance == null) return;
