@@ -130,7 +130,7 @@ public static class ProfessorFeedbackUpgrader
             ("1. AR-A1\nMira Holográfica 1.6x\nDaño: 25 | Equilibrado",    new Color(0.20f, 0.42f, 0.30f)),
             ("2. AR-B TÁCTICO\nPunto Rojo 1.5x\nDaño: 20 | Muy Rápido",    new Color(0.20f, 0.36f, 0.52f)),
             ("3. AK-47\nMira ACOG 2.0x\nDaño: 35 | Alto Impacto",          new Color(0.56f, 0.34f, 0.16f)),
-            ("4. AR-E FRANCOTIRADOR\nMira Telescópica 3.2x\nDaño: 55 | Headshot", new Color(0.54f, 0.18f, 0.26f))
+            ("4. DMR FRANCOTIRADOR\nMira Telescópica 3.2x\nDaño: 55 | Silenciado", new Color(0.54f, 0.18f, 0.26f))
         };
 
         for (int i = 0; i < cards.Length; i++)
@@ -310,7 +310,7 @@ public static class ProfessorFeedbackUpgrader
             ("Weapon_0_AR_A1", "Assets/Low Poly AR Weapon Pack 1/Prefabs/Weapons/AR_A_1.prefab", "Assets/Low Poly AR Weapon Pack 1/Prefabs/Attachments/Optics/Optics/Optic_A.prefab"),
             ("Weapon_1_AR_B",  "Assets/Low Poly AR Weapon Pack 1/Prefabs/Weapons/AR_B.prefab",   "Assets/Low Poly AR Weapon Pack 1/Prefabs/Attachments/Optics/Optics/Optic_C.prefab"),
             ("Weapon_2_AK47",  "Assets/ArtStore3D/Low Poly Insurgent/Prefab/Ak47.prefab",        "Assets/Low Poly AR Weapon Pack 1/Prefabs/Attachments/Optics/Optics/Optic_F.prefab"),
-            ("Weapon_3_AR_E",  "Assets/Low Poly AR Weapon Pack 1/Prefabs/Weapons/AR_E.prefab",   "Assets/Low Poly AR Weapon Pack 1/Prefabs/Attachments/Optics/Optics/Optic_L.prefab")
+            ("Weapon_3_DMR",   "Assets/Low Poly AR Weapon Pack 1/Prefabs/Weapons/AR_D.prefab",   "Assets/Low Poly AR Weapon Pack 1/Prefabs/Attachments/Optics/Optics/Optic_L.prefab")
         };
 
         GameObject[] models = new GameObject[defs.Length];
@@ -335,7 +335,8 @@ public static class ProfessorFeedbackUpgrader
                 float maxAxis = Mathf.Max(b.size.x, Mathf.Max(b.size.y, b.size.z));
                 if (maxAxis > 0.001f)
                 {
-                    float scale = 0.72f / maxAxis;
+                    float targetLen = (i == 3) ? 0.92f : 0.72f;
+                    float scale = targetLen / maxAxis;
                     wVis.transform.localScale = Vector3.one * scale;
                     if (b.size.x > b.size.z * 1.2f)
                         wVis.transform.localRotation = Quaternion.Euler(0f, -90f, 0f);
@@ -343,6 +344,30 @@ public static class ProfessorFeedbackUpgrader
                 Bounds nb = CalculateBounds(wVis);
                 Vector3 localCenter = holder.transform.InverseTransformPoint(nb.center);
                 wVis.transform.localPosition -= localCenter;
+
+                // For Sniper DMR (weapon 3), attach a real tactical Suppressor on the front barrel!
+                if (i == 3)
+                {
+                    GameObject supAsset = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Low Poly AR Weapon Pack 1/Prefabs/Attachments/Barrels/Muzzles/Muzzle_Suppressor_E.prefab");
+                    if (supAsset != null)
+                    {
+                        GameObject supVis = (GameObject)PrefabUtility.InstantiatePrefab(supAsset);
+                        supVis.name = "SniperSuppressor";
+                        supVis.transform.SetParent(holder.transform, false);
+                        StripColliders(supVis);
+                        Bounds sb = CalculateBounds(supVis);
+                        float sMax = Mathf.Max(sb.size.x, Mathf.Max(sb.size.y, sb.size.z));
+                        if (sMax > 0.001f)
+                        {
+                            supVis.transform.localScale = Vector3.one * (0.24f / sMax);
+                            if (sb.size.x > sb.size.z * 1.2f)
+                                supVis.transform.localRotation = Quaternion.Euler(0f, -90f, 0f);
+                        }
+                        Bounds finalWB = CalculateBounds(wVis);
+                        Vector3 muzzleTip = holder.transform.InverseTransformPoint(new Vector3(finalWB.center.x, finalWB.center.y + 0.02f, finalWB.max.z));
+                        supVis.transform.localPosition = muzzleTip + new Vector3(0f, 0f, 0.10f);
+                    }
+                }
 
                 // Mount 3D Optic Scope right on top of receiver!
                 GameObject oAsset = AssetDatabase.LoadAssetAtPath<GameObject>(defs[i].opticPath);
@@ -357,7 +382,7 @@ public static class ProfessorFeedbackUpgrader
                     float oMax = Mathf.Max(ob.size.x, Mathf.Max(ob.size.y, ob.size.z));
                     if (oMax > 0.001f)
                     {
-                        float oScale = (i == 3 ? 0.22f : 0.12f) / oMax;
+                        float oScale = (i == 3 ? 0.25f : 0.11f) / oMax;
                         oVis.transform.localScale = Vector3.one * oScale;
                         if (ob.size.x > ob.size.z * 1.2f)
                             oVis.transform.localRotation = Quaternion.Euler(0f, -90f, 0f);
@@ -406,18 +431,24 @@ public static class ProfessorFeedbackUpgrader
         headshotText.raycastTarget = false;
         headshotText.gameObject.SetActive(false);
 
-        // ADS Red-Dot / Holographic Sight Overlay (for AR-A1, AR-B, AK-47)
+        // ADS Red-Dot / Holographic Sight Overlay (100% clear center view!)
         GameObject adsDot = new GameObject("AdsDotOverlay");
         adsDot.transform.SetParent(canvas.transform, false);
         RectTransform adsRt = adsDot.AddComponent<RectTransform>();
         adsRt.anchorMin = new Vector2(0.5f, 0.5f);
         adsRt.anchorMax = new Vector2(0.5f, 0.5f);
-        adsRt.sizeDelta = new Vector2(180, 180);
-        // Thin reticle brackets + center glowing red dot
-        CreateHudBar(adsDot.transform, "Dot",    new Vector2(0, 0),    new Vector2(8, 8),   new Color(1f, 0.15f, 0.15f, 0.95f));
-        CreateHudBar(adsDot.transform, "TickL",  new Vector2(-28, 0),  new Vector2(22, 3),  new Color(1f, 0.25f, 0.25f, 0.75f));
-        CreateHudBar(adsDot.transform, "TickR",  new Vector2( 28, 0),  new Vector2(22, 3),  new Color(1f, 0.25f, 0.25f, 0.75f));
-        CreateHudBar(adsDot.transform, "TickB",  new Vector2(0, -28),  new Vector2(3, 22),  new Color(1f, 0.25f, 0.25f, 0.75f));
+        adsRt.sizeDelta = new Vector2(240, 240);
+        // Subtle open holographic ring borders (never blocks center!)
+        CreateHudBar(adsDot.transform, "FrameTop",    new Vector2(0,  95),  new Vector2(190, 4), new Color(0.08f, 0.08f, 0.10f, 0.72f));
+        CreateHudBar(adsDot.transform, "FrameBottom", new Vector2(0, -95),  new Vector2(190, 4), new Color(0.08f, 0.08f, 0.10f, 0.72f));
+        CreateHudBar(adsDot.transform, "FrameLeft",   new Vector2(-95, 0),  new Vector2(4, 190), new Color(0.08f, 0.08f, 0.10f, 0.72f));
+        CreateHudBar(adsDot.transform, "FrameRight",  new Vector2( 95, 0),  new Vector2(4, 190), new Color(0.08f, 0.08f, 0.10f, 0.72f));
+        // Crisp red-dot center reticle
+        CreateHudBar(adsDot.transform, "Dot",    new Vector2(0, 0),    new Vector2(7, 7),   new Color(1f, 0.12f, 0.12f, 0.98f));
+        CreateHudBar(adsDot.transform, "TickL",  new Vector2(-28, 0),  new Vector2(20, 2),  new Color(1f, 0.25f, 0.25f, 0.80f));
+        CreateHudBar(adsDot.transform, "TickR",  new Vector2( 28, 0),  new Vector2(20, 2),  new Color(1f, 0.25f, 0.25f, 0.80f));
+        CreateHudBar(adsDot.transform, "TickT",  new Vector2(0,  28),  new Vector2(2, 20),  new Color(1f, 0.25f, 0.25f, 0.80f));
+        CreateHudBar(adsDot.transform, "TickB",  new Vector2(0, -28),  new Vector2(2, 20),  new Color(1f, 0.25f, 0.25f, 0.80f));
         adsDot.SetActive(false);
 
         // Sniper Telescopic Scope Overlay (for AR-E 3.2x Zoom!)

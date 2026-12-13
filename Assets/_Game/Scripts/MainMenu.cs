@@ -13,7 +13,7 @@ public class MainMenu : MonoBehaviour
         "AR-A1 (Mira Holográfica 1.6x · Equilibrado)",
         "AR-B Táctico (Punto Rojo 1.5x · Alta Cadencia)",
         "AK-47 (Mira ACOG 2.0x · Alto Daño)",
-        "AR-E Francotirador (Mira Telescópica 3.2x · Precisión)"
+        "DMR Francotirador Silenciado (Mira Telescópica 3.2x · Precisión)"
     };
 
     void Start()

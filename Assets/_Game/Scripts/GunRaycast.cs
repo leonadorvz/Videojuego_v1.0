@@ -32,10 +32,10 @@ public class GunRaycast : MonoBehaviour
 
     static readonly WeaponSpec[] Specs = new WeaponSpec[]
     {
-        new WeaponSpec { Name="AR-A1 (Mira Holográfica 1.6x)", Damage=25, ShotsPerSec=5.5f, MagSize=15, AdsFOV=42f, SniperScope=false, AdsLocalPos=new Vector3(0f, -0.17f, 0.38f) },
-        new WeaponSpec { Name="AR-B Táctico (Punto Rojo 1.5x)",Damage=20, ShotsPerSec=7.5f, MagSize=24, AdsFOV=45f, SniperScope=false, AdsLocalPos=new Vector3(0f, -0.17f, 0.38f) },
-        new WeaponSpec { Name="AK-47 (Mira ACOG 2.0x)",        Damage=35, ShotsPerSec=4.2f, MagSize=18, AdsFOV=34f, SniperScope=false, AdsLocalPos=new Vector3(0f, -0.17f, 0.36f) },
-        new WeaponSpec { Name="AR-E Francotirador (Mira 3.2x)",Damage=55, ShotsPerSec=2.2f, MagSize=8,  AdsFOV=21f, SniperScope=true,  AdsLocalPos=new Vector3(0f, -0.17f, 0.34f) },
+        new WeaponSpec { Name="AR-A1 (Mira Holográfica 1.6x)",   Damage=25, ShotsPerSec=5.5f, MagSize=15, AdsFOV=42f, SniperScope=false, AdsLocalPos=new Vector3(0.09f, -0.29f, 0.44f) },
+        new WeaponSpec { Name="AR-B Táctico (Punto Rojo 1.5x)",  Damage=20, ShotsPerSec=7.5f, MagSize=24, AdsFOV=45f, SniperScope=false, AdsLocalPos=new Vector3(0.09f, -0.29f, 0.44f) },
+        new WeaponSpec { Name="AK-47 (Mira ACOG 2.0x)",          Damage=35, ShotsPerSec=4.2f, MagSize=18, AdsFOV=34f, SniperScope=false, AdsLocalPos=new Vector3(0.09f, -0.29f, 0.42f) },
+        new WeaponSpec { Name="DMR Francotirador (Mira 3.2x)",   Damage=55, ShotsPerSec=2.2f, MagSize=8,  AdsFOV=21f, SniperScope=true,  AdsLocalPos=new Vector3(0.00f, -0.24f, 0.36f) },
     };
 
     float nextShot;
